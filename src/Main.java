@@ -1,58 +1,58 @@
-import java.util.Arrays;
 import java.util.Random;
 
 public class Main {
     public static void main(String[] args) {
-        int[][] array = new int[3][3];
+        // Створюю одновимірний масив на 200 елементів
+        int[] array = new int[200];
+
+        // Створюю маску для перевірки, які елементи є додатними
+        boolean[] mask = new boolean[200];
+
+        // Об'єкт для генерації випадкових чисел
         Random random = new Random();
 
         System.out.println("Початковий масив:");
 
+        // Заповнюю масив випадковими числами в діапазоні від -100 до 100
+        for (int i = 0; i < array.length; i++) {
+            array[i] = random.nextInt(201) - 100;
+            System.out.print(array[i] + " ");
+        }
+
+        // Створюю маску: якщо число більше 0, то записую true
+        for (int i = 0; i < array.length; i++) {
+            mask[i] = array[i] > 0;
+        }
+
+        System.out.println("\n\nДодатні числа після фільтрації за маскою:");
+
+        // За допомогою маски виводжу тільки додатні числа
+        for (int i = 0; i < array.length; i++) {
+            if (mask[i]) {
+                System.out.print(array[i] + " ");
+            }
+        }
+
+        // Замінюю всі від'ємні значення на 0
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] < 0) {
+                array[i] = 0;
+            }
+        }
+
+        System.out.println("\n\nМасив після заміни від'ємних значень на нулі:");
+
         int sum = 0;
-        int min = Integer.MAX_VALUE;
-        int max = Integer.MIN_VALUE;
 
-        int minRow = 0;
-        int minCol = 0;
-        int maxRow = 0;
-        int maxCol = 0;
-
+        // Виводжу оновлений масив і одночасно обчислюю суму елементів
         for (int i = 0; i < array.length; i++) {
-            for (int j = 0; j < array[i].length; j++) {
-                array[i][j] = random.nextInt(100) + 1;
-                System.out.print(array[i][j] + "\t");
-
-                sum += array[i][j];
-
-                if (array[i][j] < min) {
-                    min = array[i][j];
-                    minRow = i;
-                    minCol = j;
-                }
-
-                if (array[i][j] > max) {
-                    max = array[i][j];
-                    maxRow = i;
-                    maxCol = j;
-                }
-            }
-            System.out.println();
+            System.out.print(array[i] + " ");
+            sum += array[i];
         }
 
-        System.out.println("\nСума всіх елементів: " + sum);
-        System.out.println("Мінімальний елемент: " + min + " Індекси: [" + minRow + "][" + minCol + "]");
-        System.out.println("Максимальний елемент: " + max + " Індекси: [" + maxRow + "][" + maxCol + "]");
+        // Обчислюю середнє значення отриманого масиву
+        double average = (double) sum / array.length;
 
-        for (int i = 0; i < array.length; i++) {
-            Arrays.sort(array[i]);
-        }
-
-        System.out.println("\nМасив після сортування кожного рядка:");
-        for (int i = 0; i < array.length; i++) {
-            for (int j = 0; j < array[i].length; j++) {
-                System.out.print(array[i][j] + "\t");
-            }
-            System.out.println();
-        }
+        System.out.println("\n\nСереднє значення отриманого масиву: " + average);
     }
 }
